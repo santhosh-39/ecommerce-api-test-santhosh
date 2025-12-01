@@ -1,0 +1,632 @@
+{
+	"info": {
+		"_postman_id": "15de303c-cdac-4029-be41-c20a91fe4899",
+		"name": "Santhosh S_Product List",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50342139",
+		"_collection_link": "https://ssanthosh58546-2517911.postman.co/workspace/a3c6677f-aad2-41c1-8833-d5cbed56fd73/collection/50342139-15de303c-cdac-4029-be41-c20a91fe4899?action=share&source=collection_link&creator=50342139"
+	},
+	"item": [
+		{
+			"name": "Get dataallproduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code verify\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"pm.test(\"status message verify\",function()",
+							"{",
+							"    pm.response.to.have.status(\"OK\");",
+							"});",
+							"pm.test(\"status code below verify\",function()",
+							"{",
+							"    pm.expect(pm.response.code).to.be.above(199);",
+							"})",
+							"pm.test(\"verify response time\",function()",
+							"{",
+							"    pm.expect(pm.response.responseTime).to.be.below(9000)",
+							"})",
+							"pm.expect(\"verify response time\",function()",
+							"{",
+							"    pm.expect(pm.response.responseTime).to.be.above(0);",
+							"",
+							"})",
+							"pm.test(\"check Multiple headers\",function()",
+							"{",
+							"    data=[\"content-Length\",\"content-Type\",\"Date\"];",
+							"    data.forEach( h=>",
+							"    {",
+							"        pm.response.to.have.header(h);",
+							"",
+							"    })",
+							"});",
+							"pm.test(\"Test status code using if-else\",function()",
+							"{",
+							"    let data=pm.response.code;",
+							"    if(data===200)",
+							"    {",
+							"        pm.response.to.have.status(\"OK\");",
+							"    }",
+							"    else",
+							"    {",
+							"        pm.expect(data).to.eql(\"Not Found\");",
+							"",
+							"    }",
+							"});",
+							"pm.test(\"status code is not in oneof function \",function()",
+							"{",
+							"    pm.expect(pm.response.code).to.not.oneOf([201,202,203,204,205,206,207]);",
+							"",
+							"})",
+							"pm.test(\"content-Length value check\",function()",
+							"{",
+							"    let data=pm.response.headers.get(\"Content-Length\");",
+							"    pm.expect(Number(data)).to.be.above(0);",
+							"",
+							"});",
+							"",
+							"pm.test(\"Content-Length\",function()",
+							"{",
+							"    let data=pm.response.headers.get(\"Content-Length\");",
+							"    pm.expect(Number(data)).to.be.below(8000);",
+							"});",
+							"",
+							"",
+							"pm.test(\"Response exist or not\",function()",
+							"{",
+							"    pm.expect(pm.response.text()).to.not.be.empty;",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/product",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"product"
+					]
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": []
+		},
+		{
+			"name": "createnewproduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response exists or not\", function()",
+							" {",
+							"    pm.expect(pm.response.text()).to.not.be.empty;",
+							"});",
+							"",
+							"pm.test(\"Verify property exists\", function()",
+							" {",
+							"    pm.expect(pm.response.json()).to.have.property(\"productname\");",
+							"});",
+							"",
+							"pm.test(\"Verify value of the property exists\", function()",
+							" {",
+							"    pm.expect(Number(pm.response.json().price)).to.be.above(0);",
+							"});",
+							"",
+							"pm.test(\"Verify value datatype\", function()",
+							" {",
+							"    pm.expect(pm.response.json().price).to.be.a(\"string\");",
+							"});",
+							"",
+							"pm.test(\"Product price value below range check\", function()",
+							" {",
+							"    pm.expect(Number(pm.response.json().price)).to.be.below(800);",
+							"});",
+							"",
+							"pm.test(\"Verify response time\", function() ",
+							"{",
+							"    pm.expect(pm.response.responseTime).to.be.below(3000);",
+							"});",
+							"",
+							"pm.test(\"Verify response time above\", function()",
+							" {",
+							"    pm.expect(pm.response.responseTime).to.be.above(300);",
+							"});",
+							"",
+							"pm.test(\"Check multiple headers\", function()",
+							" {",
+							"    const headers = [\"content-length\", \"content-type\", \"date\"];",
+							"    headers.forEach(h => {",
+							"        pm.response.to.have.header(h);",
+							"    });",
+							"});",
+							"",
+							"pm.test(\"Test status code using if-else\", function()",
+							" {",
+							"    const data=pm.response.code;",
+							"    if (data === 200) {",
+							"        pm.response.to.have.status(\"OK\");",
+							"    } else",
+							"    {",
+							"        pm.expect(data).to.not.eql(200);",
+							"    }",
+							"});",
+							"",
+							"pm.test(\"Status code is not in oneOf function\", function()",
+							" {",
+							"    pm.expect(pm.response.code).to.not.oneOf([400,401,402,403,404]);",
+							"});  ",
+							"pm. collectionVariables.set(\"id\", pm.response.json().id);",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productname\": \"Car\",\n    \"price\": \"334.19\",\n    \"stock\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/product",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"product"
+					]
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "getbyid",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"staus code verify\",function()\r",
+							"{\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"verifyed\",function()\r",
+							"{\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"pm.test(\"status code in range\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.within(200,404);\r",
+							"});\r",
+							"pm.test(\"range of the status code verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,205]);\r",
+							"})\r",
+							"pm.test(\"status code below verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.below(201);\r",
+							"})\r",
+							"pm.test(\"status code above verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.above(199);\r",
+							"})\r",
+							"pm.test(\"verify response time\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"})\r",
+							"pm.test(\"verify response time\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(0);\r",
+							"})\r",
+							"pm.test(\"check content type header is present\",function()\r",
+							"{\r",
+							"    pm.response.to.have.header(\"content-type\");\r",
+							"})\r",
+							"pm.test(\"check value of content-type\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.headers.get(\"content-type\")).to.eql(\"application/json\");\r",
+							"})\r",
+							"pm.test(\"check value of content-type\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.headers.get(\"content-type\")).to.include(\"son\");\r",
+							"})\r",
+							"pm.test(\"check multiple headers\",function()\r",
+							"{\r",
+							"    const data=[\"Content-Length\",\"Content-Type\",\"Date\"];\r",
+							"data.forEach(n=>\r",
+							"{\r",
+							"    pm.response.to.have.header(n);\r",
+							"})\r",
+							"\r",
+							"});\r",
+							"pm.test(\"test status code using if-else\",function()\r",
+							"{\r",
+							"    let data=pm.response.code;\r",
+							"    if(data===200)\r",
+							"    {\r",
+							"        pm.response.to.have.status(\"OK\");\r",
+							"    }\r",
+							"    else{\r",
+							"        pm.response.to.have.status(\"Not Found\");\r",
+							"    }\r",
+							"})\r",
+							"pm.test(\"status code is not in oneof fumction\",function()\r",
+							"{\r",
+							"   pm.expect(pm.response.code).to.not.oneOf([201,202,203,204,205,206,20]);\r",
+							"})\r",
+							"\r",
+							"pm.test(\"content-length value check\",function()\r",
+							"{\r",
+							"    let data=pm.response.headers.get(\"content-length\");\r",
+							"    pm.expect(Number(data)).to.eql(61);\r",
+							"})\r",
+							"pm.test(\"response exits or not\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.text()).to.not.be.empty;\r",
+							"})\r",
+							"pm.test(\"verify property exits\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.json()).to.have.property(\"productname\");\r",
+							"})\r",
+							"pm.test(\"content-length value check\",function()\r",
+							"{\r",
+							"    let data=pm.response.headers.get(\"Content-Length\");\r",
+							"    pm.expect(Number(data)).to.be.above(50);\r",
+							"});\r",
+							"pm.test(\"content-length value check\",function()\r",
+							"{\r",
+							"    let data=pm.response.headers.get(\"content-length\");\r",
+							"    pm.expect(Number(data)).to.below(2000);\r",
+							"});\r",
+							"pm.test(\"verify value datatype\",function()\r",
+							"{\r",
+							"    pm.expect(Number(pm.response.json().price)).to.be.a('number');\r",
+							"})\r",
+							"\r",
+							"\r",
+							"\r",
+							"\r",
+							"const template = `\r",
+							"<div style=\"max-width:400px;margin:auto;\">\r",
+							"  <h3>Product Price</h3>\r",
+							"  <canvas id=\"priceChart\" height=\"100\"></canvas>\r",
+							"</div>\r",
+							"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script>\r",
+							"<script>\r",
+							"  pm.getData(function (err, value) {\r",
+							"    var ctx = document.getElementById(\"priceChart\");\r",
+							"    var chart = new Chart(ctx, {\r",
+							"      type: \"bar\",\r",
+							"      data: {\r",
+							"        labels: [value.productName],\r",
+							"        datasets: [{\r",
+							"          label: \"Price\",\r",
+							"          data: [value.productPrice],\r",
+							"          backgroundColor: \"#4e73df\"\r",
+							"        }]\r",
+							"      },\r",
+							"      options: {\r",
+							"        legend: { display: false },\r",
+							"        title: {\r",
+							"          display: false\r",
+							"        },\r",
+							"        scales: {\r",
+							"          yAxes: [{\r",
+							"            ticks: {\r",
+							"              beginAtZero: true\r",
+							"            },\r",
+							"            scaleLabel: {\r",
+							"              display: true,\r",
+							"              labelString: 'Price'\r",
+							"            }\r",
+							"          }],\r",
+							"          xAxes: [{\r",
+							"            scaleLabel: {\r",
+							"              display: true,\r",
+							"              labelString: 'Product'\r",
+							"            }\r",
+							"          }]\r",
+							"        }\r",
+							"      }\r",
+							"    });\r",
+							"  });\r",
+							"</script>`;\r",
+							"\r",
+							"function createPayload() {\r",
+							"  var data = pm.response.json();\r",
+							"  return {\r",
+							"    productName: data.Product_Name || 'N/A',\r",
+							"    productPrice: Number(data.Product_Price) || 0\r",
+							"  };\r",
+							"}\r",
+							"pm.visualizer.set(template, createPayload());\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/product/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"product",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"status code verify\",function()\r",
+							"{\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"status message verify\" ,function()\r",
+							"{\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"pm.test(\"status code within range\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(200, 404);\r",
+							"});\r",
+							"pm.test(\"Range of the status code verify\", function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,205]);\r",
+							"})\r",
+							"pm.test(\"status code below verify\", function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.below(201);\r",
+							"})\r",
+							"pm.test(\"status code above verify\", function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.above(199);\r",
+							"})\r",
+							"pm.test(\"Verify response time\", function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2138);\r",
+							"})\r",
+							"pm.test(\"Verify response time\", function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(300);\r",
+							"})\r",
+							"pm.test(\"check content type header is present\" , function()\r",
+							"{\r",
+							"    pm.response.to.have.header(\"Content-type\");\r",
+							"})\r",
+							"pm.test(\"check value of content-type\" , function()\r",
+							"{\r",
+							"    pm.expect(pm.response.headers.get(\"Content-type\")).to.eql(\"application/json\");\r",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"productname\": \"sandy\",\r\n    \"price\": \"575.39\",\r\n    \"stock\": false,\r\n    \"id\": \"17\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/product/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"product",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deleteproduct",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"staus code verify\",function()\r",
+							"{\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"pm.test(\"verifyed\",function()\r",
+							"{\r",
+							"    pm.response.to.have.status(\"OK\");\r",
+							"});\r",
+							"pm.test(\"status code in range\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.within(200,404);\r",
+							"});\r",
+							"pm.test(\"range of the status code verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,404]);\r",
+							"})\r",
+							"pm.test(\"status code below verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.below(405);\r",
+							"})\r",
+							"pm.test(\"status code above verify\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.code).to.be.above(0);\r",
+							"})\r",
+							"pm.test(\"verify response time\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"})\r",
+							"pm.test(\"verify response time\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.responseTime).to.be.above(0);\r",
+							"})\r",
+							"pm.test(\"check content type header is present\",function()\r",
+							"{\r",
+							"    pm.response.to.have.header(\"content-type\");\r",
+							"})\r",
+							"pm.test(\"check value of content-type\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.headers.get(\"content-type\")).to.eql(\"application/json\");\r",
+							"})\r",
+							"pm.test(\"check value of content-type\",function()\r",
+							"{\r",
+							"    pm.expect(pm.response.headers.get(\"content-type\")).to.include(\"son\");\r",
+							"})\r",
+							"\r",
+							"\r",
+							"\r",
+							"const template = `\r",
+							"<h3>Product Details</h3>\r",
+							"<canvas id=\"productChart\" height=\"80\"></canvas>\r",
+							"<script src=\"https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js\"></script>\r",
+							"<script>\r",
+							"    var ctx = document.getElementById(\"productChart\");\r",
+							"    var myChart = new Chart(ctx, {\r",
+							"        type: \"bar\",\r",
+							"        data: {\r",
+							"            labels: [\"Product Price\"],\r",
+							"            datasets: [{\r",
+							"                label: \"Price\",\r",
+							"                data: [{{response.Product_Price}}],\r",
+							"                backgroundColor: \"#36a2eb\"\r",
+							"            }]\r",
+							"        },\r",
+							"        options: {\r",
+							"            legend: { display: true },\r",
+							"            title: {\r",
+							"                display: true,\r",
+							"                text: 'Product Price Chart'\r",
+							"            },\r",
+							"            scales: {\r",
+							"                yAxes: [{\r",
+							"                    ticks: {\r",
+							"                        beginAtZero: true\r",
+							"                    },\r",
+							"                    scaleLabel: {\r",
+							"                        display: true,\r",
+							"                        labelString: 'Price'\r",
+							"                    }\r",
+							"                }],\r",
+							"                xAxes: [{\r",
+							"                    scaleLabel: {\r",
+							"                        display: true,\r",
+							"                        labelString: 'Product Attribute'\r",
+							"                    }\r",
+							"                }]\r",
+							"            }\r",
+							"        }\r",
+							"    });\r",
+							"    pm.getData(function (err, value) {\r",
+							"        myChart.data.datasets[0].data = [parseFloat(value.response.Product_Price)];\r",
+							"        myChart.update();\r",
+							"    });\r",
+							"</script>`;\r",
+							"\r",
+							"function constructVisualizerPayload() {\r",
+							"    return { response: pm.response.json() };\r",
+							"}\r",
+							"\r",
+							"pm.visualizer.set(template, constructVisualizerPayload());"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/product/{{id}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"product",
+						"{{id}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "https://69243d633ad095fb84734f5c.mockapi.io"
+		},
+		{
+			"key": "id",
+			"value": "24"
+		}
+	]
+}
